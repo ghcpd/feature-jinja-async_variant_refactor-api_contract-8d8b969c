@@ -17,10 +17,10 @@ def async_variant(normal_func):  # type: ignore
     def decorator(async_func):  # type: ignore
         pass_arg = _PassArg.from_obj(normal_func)
 
-        # When the sync function does not already receive a context or
-        # environment as its first argument, inject an eval_context so
-        # the wrapper can determine whether async mode is active.
-        need_eval_context = pass_arg not in (_PassArg.context, _PassArg.environment)
+        # When the sync function does not already receive a first
+        # argument that can be used to determine whether async mode is
+        # active, inject an eval_context for the wrapper to inspect.
+        need_eval_context = pass_arg is None
 
         if pass_arg is _PassArg.environment:
 
@@ -33,7 +33,7 @@ def async_variant(normal_func):  # type: ignore
                 return t.cast(bool, args[0].environment.is_async)
 
         else:
-            # eval_context or no pass_arg – eval_context will be first arg
+            # eval_context or an injected eval_context will be first arg.
             def is_async(args: t.Any) -> bool:
                 return t.cast(bool, args[0].environment.is_async)
 
