@@ -51,7 +51,7 @@ def async_variant(normal_func):  # type: ignore
         def wrapper(*args, **kwargs):  # type: ignore
             b = is_async(args)
 
-            if need_eval_context:
+            if need_eval_context and pass_arg is None:
                 args = args[1:]
 
             if b:
