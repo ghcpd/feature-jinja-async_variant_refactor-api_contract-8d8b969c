@@ -17,10 +17,11 @@ def async_variant(normal_func):  # type: ignore
     def decorator(async_func):  # type: ignore
         pass_arg = _PassArg.from_obj(normal_func)
 
-        # When the sync function does not already receive a context or
-        # environment as its first argument, inject an eval_context so
-        # the wrapper can determine whether async mode is active.
-        need_eval_context = pass_arg not in (_PassArg.context, _PassArg.environment)
+        # Only inject an eval context when the wrapped function doesn't
+        # already receive one of Jinja's special first arguments. Filters
+        # that already expect an eval context must keep it in place when
+        # dispatched to the sync or async implementation.
+        need_eval_context = pass_arg is None
 
         if pass_arg is _PassArg.environment:
 
