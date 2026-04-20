@@ -20,7 +20,7 @@ def async_variant(normal_func):  # type: ignore
         # When the sync function does not already receive a context or
         # environment as its first argument, inject an eval_context so
         # the wrapper can determine whether async mode is active.
-        need_eval_context = pass_arg not in (_PassArg.context, _PassArg.environment)
+        need_eval_context = pass_arg is None
 
         if pass_arg is _PassArg.environment:
 
