@@ -1,0 +1,1847 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `fc9eb0c4-b199-4b77-b6c3-df0fb0a7b790`  
+> - **Started:** 4/20/2026, 7:13:00 AM  
+> - **Duration:** 1m 55s  
+> - **Exported:** 4/20/2026, 7:14:55 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_e9dbf5c4.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task details first, then I’ll make the needed change and verify it in the containerized test environment.
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_e9dbf5c4.txt.**
+
+/tmp/prompt_e9dbf5c4.txt
+
+<details>
+<summary>77 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/jinja
+7. - Local repo: /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo  (read & edit files here)
+8. - Docker container: bugbash-3017faaf  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## join filter broken after upgrading to latest dev version
+12. 
+13. Hi, I just pulled the latest version of Jinja2 from main and now any template that uses the `join` filter crashes with an `AttributeError`.
+14. 
+15. I have a pretty standard Flask app that renders user lists. The template is something like:
+16. 
+17. ```html
+18. <p>{{ names|join(", ") }}</p>
+19. ```
+20. 
+21. This was working fine yesterday. After upgrading today I get:
+22. 
+23. ```
+24. AttributeError: 'list' object has no attribute 'autoescape'
+25. ```
+26. 
+27. The traceback points somewhere inside the filter processing. It seems like the filter is receiving the wrong arguments somehow — like the list of items is being treated as some kind of configuration object?
+28. 
+29. I also noticed that other templates that combine filters with `join` are broken too. For example:
+30. 
+31. ```html
+32. {{ users|selectattr("active")|map(attribute="name")|join(", ") }}
+33. ```
+34. 
+35. Same error. Basically anything that touches `join` blows up.
+36. 
+37. Simpler filters like `first`, `sort`, `upper` etc. still seem to work on their own, but the moment `join` is involved the whole template fails.
+38. 
+39. I tried clearing my template cache, reinstalling dependencies, even tried both with and without `enable_async` — same result either way.
+40. 
+41. My environment:
+42. - Python 3.12.3
+43. - Jinja2 installed from main branch (today)
+44. - MarkupSafe 3.0.2
+45. - Ubuntu 22.04
+46. 
+47. Is this maybe a compatibility issue with a recent MarkupSafe change? Or maybe something with how Python 3.12 handles certain function attributes? I'm not really sure what could cause a filter to suddenly get the wrong inputs.
+48. 
+49. This is blocking our deployment — the join filter is used pretty heavily in our templates. Any help would be appreciated!
+50. 
+51. ## Setup (if needed)
+52. ```bash
+53. docker exec bugbash-3017faaf bash -c "cd /repo && pip install -e ."
+54. ```
+55. 
+56. ## Testing
+57. Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo are immediately visible
+58. in the container. No sync step is needed.
+59. ```bash
+60. docker exec bugbash-3017faaf bash -c "cd /repo && python3 -m pytest tests/test_async_filters.py::test_attribute_map[<lambda>0] tests/test_async_filters.py::test_attribute_map[<lambda>1] tests/test_async_filters.py::test_bool_reject[<lambda>0] tests/test_async_filters.py::test_bool_reject[<lambda>1] tests/test_async_filters.py::test_bool_select[<lambda>0] tests/test_async_filters.py::test_bool_select[<lambda>1] tests/test_async_filters.py::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_async_filters.py::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_async_filters.py::test_join_attribute[<lambda>0] tests/test_async_filters.py::test_join_attribute[<lambda>1] tests/test_async_filters.py::test_join_env_int[<lambda>0] tests/test_async_filters.py::test_join_env_int[<lambda>1] tests/test_async_filters.py::test_simple_reject[<lambda>0] tests/test_async_filters.py::test_simple_reject[<lambda>1] tests/test_async_filters.py::test_simple_select[<lambda>0] tests/test_async_filters.py::test_simple_select[<lambda>1] tests/test_async_filters.py::test_simple_select_attr[<lambda>0] tests/test_async_filters.py::test_simple_select_attr[<lambda>1] tests/test_core_tags.py::TestMacros::test_varargs tests/test_ext.py::TestExtensions::test_do tests/test_filters.py::TestFilter::test_attribute_map tests/test_filters.py::TestFilter::test_bool_reject tests/test_filters.py::TestFilter::test_bool_select tests/test_filters.py::TestFilter::test_func_reject_attr tests/test_filters.py::TestFilter::test_func_select_attr tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_default tests/test_filters.py::TestFilter::test_join tests/test_filters.py::TestFilter::test_join_attribute tests/test_filters.py::TestFilter::test_map_default tests/test_filters.py::TestFilter::test_reverse tests/test_filters.py::TestFilter::test_simple_reject tests/test_filters.py::TestFilter::test_simple_reject_attr tests/test_filters.py::TestFilter::test_simple_select tests/test_filters.py::TestFilter::test_simple_select_attr tests/test_filters.py::TestFilter::test_sort4 tests/test_filters.py::TestFilter::test_sort5 tests/test_filters.py::TestFilter::test_sort6 tests/test_filters.py::TestFilter::test_sort7 tests/test_filters.py::TestFilter::test_sort8 tests/test_filters.py::TestFilter::test_unique_attribute -xvs"
+61. ```
+62. 
+63. ## Workflow
+64. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo.
+65.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+66. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+67. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo.
+68. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+69.    docker exec bugbash-3017faaf bash -c "cd /repo && python3 -m pytest tests/test_async_filters.py::test_attribute_map[<lambda>0] tests/test_async_filters.py::test_attribute_map[<lambda>1] tests/test_async_filters.py::test_bool_reject[<lambda>0] tests/test_async_filters.py::test_bool_reject[<lambda>1] tests/test_async_filters.py::test_bool_select[<lambda>0] tests/test_async_filters.py::test_bool_select[<lambda>1] tests/test_async_filters.py::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_async_filters.py::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_async_filters.py::test_join_attribute[<lambda>0] tests/test_async_filters.py::test_join_attribute[<lambda>1] tests/test_async_filters.py::test_join_env_int[<lambda>0] tests/test_async_filters.py::test_join_env_int[<lambda>1] tests/test_async_filters.py::test_simple_reject[<lambda>0] tests/test_async_filters.py::test_simple_reject[<lambda>1] tests/test_async_filters.py::test_simple_select[<lambda>0] tests/test_async_filters.py::test_simple_select[<lambda>1] tests/test_async_filters.py::test_simple_select_attr[<lambda>0] tests/test_async_filters.py::test_simple_select_attr[<lambda>1] tests/test_core_tags.py::TestMacros::test_varargs tests/test_ext.py::TestExtensions::test_do tests/test_filters.py::TestFilter::test_attribute_map tests/test_filters.py::TestFilter::test_bool_reject tests/test_filters.py::TestFilter::test_bool_select tests/test_filters.py::TestFilter::test_func_reject_attr tests/test_filters.py::TestFilter::test_func_select_attr tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_default tests/test_filters.py::TestFilter::test_join tests/test_filters.py::TestFilter::test_join_attribute tests/test_filters.py::TestFilter::test_map_default tests/test_filters.py::TestFilter::test_reverse tests/test_filters.py::TestFilter::test_simple_reject tests/test_filters.py::TestFilter::test_simple_reject_attr tests/test_filters.py::TestFilter::test_simple_select tests/test_filters.py::TestFilter::test_simple_select_attr tests/test_filters.py::TestFilter::test_sort4 tests/test_filters.py::TestFilter::test_sort5 tests/test_filters.py::TestFilter::test_sort6 tests/test_filters.py::TestFilter::test_sort7 tests/test_filters.py::TestFilter::test_sort8 tests/test_filters.py::TestFilter::test_unique_attribute -xvs"
+70. 5. **Iterate** until all tests pass.
+71. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo && git diff` to output the final patch.
+72. 
+73. IMPORTANT:
+74. - Only modify files necessary to fix the bug.
+75. - Do NOT refactor or change unrelated code.
+76. - Ensure ALL existing tests still pass.
+77.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### 💬 Copilot
+
+I found the issue brief. Next I’m tracing the `join` filter and the decorator plumbing around async filter variants—the error strongly suggests the wrapper is shifting arguments before `join` runs.
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `rg`
+
+**.**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "join\\b|pass_eval_context|pass_environment|pass_context|async_variant",
+  "path": ".",
+  "glob": "src/**/*.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>150 lines</summary>
+
+```
+./src/jinja2/nativetypes.py:37:        raw = "".join([str(v) for v in values])
+./src/jinja2/nativetypes.py:60:        return repr("".join([str(v) for v in group]))
+./src/jinja2/parser.py:100:            currently_looking: str | None = " or ".join(
+./src/jinja2/parser.py:128:        self.fail(" ".join(message), lineno)
+./src/jinja2/parser.py:665:            node = nodes.Const("".join(buf), lineno=lineno)
+./src/jinja2/loaders.py:52:        from os.path import join, exists, getmtime
+./src/jinja2/loaders.py:60:                path = join(self.path, template)
+./src/jinja2/loaders.py:202:            filename = posixpath.join(searchpath, *pieces)
+./src/jinja2/loaders.py:208:            paths_str = ", ".join(repr(p) for p in self.searchpath)
+./src/jinja2/loaders.py:235:                        os.path.join(dirpath, filename)[len(searchpath) :]
+./src/jinja2/loaders.py:333:            template_root = os.path.join(pkgdir, package_path).rstrip(os.sep)
+./src/jinja2/loaders.py:352:                root = os.path.join(root, package_path)
+./src/jinja2/loaders.py:372:            posixpath.join(self._template_root, *split_template_path(template))
+./src/jinja2/loaders.py:413:                    os.path.join(dirpath, name).replace(os.sep, "/")
+./src/jinja2/utils.py:35:concat = "".join
+./src/jinja2/utils.py:38:def pass_context(f: F) -> F:
+./src/jinja2/utils.py:45:    :func:`pass_eval_context`. If only ``Context.environment`` is
+./src/jinja2/utils.py:46:    needed, use :func:`pass_environment`.
+./src/jinja2/utils.py:55:def pass_eval_context(f: F) -> F:
+./src/jinja2/utils.py:63:    :func:`pass_environment`.
+./src/jinja2/utils.py:72:def pass_environment(f: F) -> F:
+./src/jinja2/utils.py:350:    return "".join(words)
+./src/jinja2/utils.py:392:        p_str = " ".join(p)
+./src/jinja2/utils.py:402:        return "\n\n".join(result)
+./src/jinja2/utils.py:404:        "\n".join(f"<p>{markupsafe.escape(x)}</p>" for x in result)
+./src/jinja2/async_utils.py:8:from .utils import pass_eval_context
+./src/jinja2/async_utils.py:16:def async_variant(normal_func):  # type: ignore
+./src/jinja2/async_utils.py:63:            wrapper = pass_eval_context(wrapper)
+./src/jinja2/async_utils.py:69:        # ``pass_eval_context`` already sets the attribute.
+./src/jinja2/async_utils.py:73:        wrapper.jinja_async_variant = True  # type: ignore[attr-defined]
+./src/jinja2/__init__.py:37:from .utils import pass_context as pass_context
+./src/jinja2/__init__.py:38:from .utils import pass_environment as pass_environment
+./src/jinja2/__init__.py:39:from .utils import pass_eval_context as pass_eval_context
+./src/jinja2/tests.py:9:from .utils import pass_environment
+./src/jinja2/tests.py:52:@pass_environment
+./src/jinja2/tests.py:70:@pass_environment
+./src/jinja2/filters.py:17:from .async_utils import async_variant
+./src/jinja2/filters.py:24:from .utils import pass_context
+./src/jinja2/filters.py:25:from .utils import pass_environment
+./src/jinja2/filters.py:26:from .utils import pass_eval_context
+./src/jinja2/filters.py:173:    return "&".join(
+./src/jinja2/filters.py:178:@pass_eval_context
+./src/jinja2/filters.py:259:@pass_eval_context
+./src/jinja2/filters.py:310:    rv = " ".join(items)
+./src/jinja2/filters.py:335:    return "".join(
+./src/jinja2/filters.py:385:@pass_environment
+./src/jinja2/filters.py:441:@pass_environment
+./src/jinja2/filters.py:474:@async_variant(sync_do_unique)  # type: ignore
+./src/jinja2/filters.py:506:@pass_environment
+./src/jinja2/filters.py:526:@pass_environment
+./src/jinja2/filters.py:579:@pass_eval_context
+./src/jinja2/filters.py:580:def sync_do_join(
+./src/jinja2/filters.py:592:        {{ [1, 2, 3]|join('|') }}
+./src/jinja2/filters.py:595:        {{ [1, 2, 3]|join }}
+./src/jinja2/filters.py:598:    It is also possible to join certain attributes of an object:
+./src/jinja2/filters.py:602:        {{ users|join(', ', attribute='username') }}
+./src/jinja2/filters.py:612:        return str(d).join(map(str, value))
+./src/jinja2/filters.py:631:        return d.join(value)
+./src/jinja2/filters.py:634:    return soft_str(d).join(map(soft_str, value))
+./src/jinja2/filters.py:637:@async_variant(sync_do_join)  # type: ignore
+./src/jinja2/filters.py:638:async def do_join(
+./src/jinja2/filters.py:644:    return sync_do_join(eval_ctx, await auto_to_list(value), d, attribute)
+./src/jinja2/filters.py:652:@pass_environment
+./src/jinja2/filters.py:661:@async_variant(sync_do_first)  # type: ignore
+./src/jinja2/filters.py:671:@pass_environment
+./src/jinja2/filters.py:691:@pass_context
+./src/jinja2/filters.py:741:@pass_eval_context
+./src/jinja2/filters.py:795:    rel = " ".join(sorted(rel_parts)) or None
+./src/jinja2/filters.py:853:        rv = (newline + indention).join(s.splitlines())
+./src/jinja2/filters.py:859:            rv += newline + newline.join(
+./src/jinja2/filters.py:869:@pass_environment
+./src/jinja2/filters.py:917:@pass_environment
+./src/jinja2/filters.py:935:    :param wrapstring: String to join each wrapped line. Defaults to
+./src/jinja2/filters.py:956:    return wrapstring.join(
+./src/jinja2/filters.py:958:            wrapstring.join(
+./src/jinja2/filters.py:1098:@async_variant(sync_do_slice)  # type: ignore
+./src/jinja2/filters.py:1197:@pass_environment
+./src/jinja2/filters.py:1232:          <li>{{ group.grouper }}: {{ group.list|join(", ") }}
+./src/jinja2/filters.py:1241:          <li>{{ city }}: {{ items|map(attribute="name")|join(", ") }}</li>
+./src/jinja2/filters.py:1281:@async_variant(sync_do_groupby)  # type: ignore
+./src/jinja2/filters.py:1308:@pass_environment
+./src/jinja2/filters.py:1335:@async_variant(sync_do_sum)  # type: ignore
+./src/jinja2/filters.py:1364:@async_variant(sync_do_list)  # type: ignore
+./src/jinja2/filters.py:1407:@pass_environment
+./src/jinja2/filters.py:1450:@pass_context
+./src/jinja2/filters.py:1463:        Users on this page: {{ users|map(attribute='username')|join(', ') }}
+./src/jinja2/filters.py:1470:        {{ users|map(attribute="username", default="Anonymous")|join(", ") }}
+./src/jinja2/filters.py:1478:        Users on this page: {{ titles|map('lower')|join(', ') }}
+./src/jinja2/filters.py:1520:@async_variant(sync_do_map)  # type: ignore
+./src/jinja2/filters.py:1534:@pass_context
+./src/jinja2/filters.py:1565:@async_variant(sync_do_select)  # type: ignore
+./src/jinja2/filters.py:1575:@pass_context
+./src/jinja2/filters.py:1601:@async_variant(sync_do_reject)  # type: ignore
+./src/jinja2/filters.py:1611:@pass_context
+./src/jinja2/filters.py:1641:@async_variant(sync_do_selectattr)  # type: ignore
+./src/jinja2/filters.py:1651:@pass_context
+./src/jinja2/filters.py:1679:@async_variant(sync_do_rejectattr)  # type: ignore
+./src/jinja2/filters.py:1689:@pass_eval_context
+./src/jinja2/filters.py:1832:    "join": do_join,
+./src/jinja2/compiler.py:594:            self.writeline(f"{' = '.join(undefs)} = missing")
+./src/jinja2/compiler.py:602:                self.writeline(f"{' = '.join(undefs)} = missing")
+./src/jinja2/compiler.py:661:        self.writeline(f"{self.func('macro')}({', '.join(args)}):", node)
+./src/jinja2/compiler.py:695:        arg_tuple = ", ".join(repr(x.name) for x in macro_ref.node.args)
+./src/jinja2/compiler.py:713:        items_kv = ", ".join(
+./src/jinja2/compiler.py:820:                names_str = ", ".join(map(repr, sorted(public_names)))
+./src/jinja2/compiler.py:837:        self.writeline("from jinja2.runtime import " + ", ".join(exported_names))
+./src/jinja2/compiler.py:940:        blocks_kv_str = ", ".join(f"{x!r}: block_{x}" for x in self.blocks)
+./src/jinja2/compiler.py:942:        debug_kv_str = "&".join(f"{k}={v}" for k, v in self.debug_info)
+./src/jinja2/compiler.py:1162:                names_kv = ", ".join(
+./src/jinja2/compiler.py:1170:                names_str = ", ".join(map(repr, discarded_names))
+./src/jinja2/compiler.py:1548:                # A group of constant data to join and output.
+./src/jinja2/compiler.py:1722:            func_name = "(markup_join if context.eval_ctx.volatile else str_join)"
+./src/jinja2/compiler.py:1724:            func_name = "markup_join"
+./src/jinja2/compiler.py:1726:            func_name = "str_join"
+./src/jinja2/nodes.py:249:        args_str = ", ".join(f"{a}={getattr(self, a, None)!r}" for a in self.fields)
+./src/jinja2/nodes.py:279:        return "".join(buf)
+./src/jinja2/nodes.py:764:            getattr(func, "jinja_async_variant", False) is True
+./src/jinja2/nodes.py:768:            # implementation (set by :func:`async_variant`), use that
+./src/jinja2/nodes.py:818:        check for volatile, async, and ``@pass_context`` etc.
+./src/jinja2/nodes.py:916:        return "".join(str(x.as_const(eval_ctx)) for x in self.nodes)
+./src/jinja2/nodes.py:1134:    :func:`~jinja2.pass_context` decorator when using the high-level
+./src/jinja2/environment.py:287:    concat = "".join
+./src/jinja2/environment.py:588:            Tests support ``@pass_context``, etc. decorators. Added
+./src/jinja2/environment.py:859:                with open(os.path.join(target, filename), "wb") as f:
+./src/jinja2/ext.py:18:from .utils import pass_context
+./src/jinja2/ext.py:162:@pass_context
+./src/jinja2/ext.py:170:    @pass_context
+./src/jinja2/ext.py:184:    @pass_context
+./src/jinja2/ext.py:203:    @pass_context
+./src/jinja2/ext.py:222:    @pass_context
+./src/jinja2/lexer.py:146:    f"({'|'.join(re.escape(x) for x in sorted(operators, key=lambda x: -len(x)))})"
+./src/jinja2/lexer.py:521:        root_parts_re = "|".join(
+./src/jinja2/lexer.py:688:        source = "\n".join(lines)
+./src/jinja2/exceptions.py:81:            parts_str = ", ".join(map(str, parts))
+./src/jinja2/exceptions.py:129:        return "\n".join(lines)
+./src/jinja2/bccache.py:116:                filename = path.join(self.directory, bucket.key)
+./src/jinja2/bccache.py:122:                filename = path.join(self.directory, bucket.key)
+./src/jinja2/bccache.py:227:        actual_dir = os.path.join(tmpdir, dirname)
+./src/jinja2/bccache.py:258:        return os.path.join(self.directory, self.pattern % (bucket.key,))
+./src/jinja2/bccache.py:322:                remove(os.path.join(self.directory, filename))
+./src/jinja2/runtime.py:27:from .utils import pass_eval_context
+./src/jinja2/runtime.py:57:    "markup_join",
+./src/jinja2/runtime.py:58:    "str_join",
+./src/jinja2/runtime.py:79:def markup_join(seq: t.Iterable[t.Any]) -> str:
+./src/jinja2/runtime.py:86:            return Markup("").join(chain(buf, iterator))
+./src/jinja2/runtime.py:90:def str_join(seq: t.Iterable[t.Any]) -> str:
+./src/jinja2/runtime.py:157:    :func:`pass_context` get the active context passed as first argument
+./src/jinja2/runtime.py:273:        argument if the callable has :func:`pass_context` or
+./src/jinja2/runtime.py:274:        :func:`pass_environment`.
+./src/jinja2/runtime.py:711:    @pass_eval_context
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py.**
+
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """Built-in template filters used with the ``|`` operator."""
+2. 
+3. import math
+4. import random
+5. import re
+6. import typing
+7. import typing as t
+8. from collections import abc
+9. from inspect import getattr_static
+10. from itertools import chain
+11. from itertools import groupby
+12. 
+13. from markupsafe import escape
+14. from markupsafe import Markup
+15. from markupsafe import soft_str
+16. 
+17. from .async_utils import async_variant
+18. from .async_utils import auto_aiter
+19. from .async_utils import auto_await
+20. from .async_utils import auto_to_list
+21. from .exceptions import FilterArgumentError
+22. from .runtime import Undefined
+23. from .utils import htmlsafe_json_dumps
+24. from .utils import pass_context
+25. from .utils import pass_environment
+26. from .utils import pass_eval_context
+27. from .utils import pformat
+28. from .utils import url_quote
+29. from .utils import urlize
+30. 
+31. if t.TYPE_CHECKING:
+32.     import typing_extensions as te
+33. 
+34.     from .environment import Environment
+35.     from .nodes import EvalContext
+36.     from .runtime import Context
+37.     from .sandbox import SandboxedEnvironment  # noqa: F401
+38. 
+39.     class HasHTML(te.Protocol):
+40.         def __html__(self) -> str:
+41.             pass
+42. 
+43. 
+44. F = t.TypeVar("F", bound=t.Callable[..., t.Any])
+45. K = t.TypeVar("K")
+46. V = t.TypeVar("V")
+47. 
+48. 
+49. def ignore_case(value: V) -> V:
+50.     """For use as a postprocessor for :func:`make_attrgetter`. Converts strings
+51.     to lowercase and returns other types as-is."""
+52.     if isinstance(value, str):
+53.         return t.cast(V, value.lower())
+54. 
+55.     return value
+56. 
+57. 
+58. def make_attrgetter(
+59.     environment: "Environment",
+60.     attribute: str | int | None,
+61.     postprocess: t.Callable[[t.Any], t.Any] | None = None,
+62.     default: t.Any | None = None,
+63. ) -> t.Callable[[t.Any], t.Any]:
+64.     """Returns a callable that looks up the given attribute from a
+65.     passed object with the rules of the environment.  Dots are allowed
+66.     to access attributes of attributes.  Integer parts in paths are
+67.     looked up as integers.
+68.     """
+69.     parts = _prepare_attribute_parts(attribute)
+70. 
+71.     def attrgetter(item: t.Any) -> t.Any:
+72.         for part in parts:
+73.             item = environment.getitem(item, part)
+74. 
+75.             if default is not None and isinstance(item, Undefined):
+76.                 item = default
+77. 
+78.         if postprocess is not None:
+79.             item = postprocess(item)
+80. 
+81.         return item
+82. 
+83.     return attrgetter
+84. 
+85. 
+86. def make_multi_attrgetter(
+87.     environment: "Environment",
+88.     attribute: str | int | None,
+89.     postprocess: t.Callable[[t.Any], t.Any] | None = None,
+90. ) -> t.Callable[[t.Any], list[t.Any]]:
+91.     """Returns a callable that looks up the given comma separated
+92.     attributes from a passed object with the rules of the environment.
+93.     Dots are allowed to access attributes of each attribute.  Integer
+94.     parts in paths are looked up as integers.
+95. 
+96.     The value returned by the returned callable is a list of extracted
+97.     attribute values.
+98. 
+99.     Examples of attribute: "attr1,attr2", "attr1.inner1.0,attr2.inner2.0", etc.
+100.     """
+101.     if isinstance(attribute, str):
+102.         split: t.Sequence[str | int | None] = attribute.split(",")
+103.     else:
+104.         split = [attribute]
+105. 
+106.     parts = [_prepare_attribute_parts(item) for item in split]
+107. 
+108.     def attrgetter(item: t.Any) -> list[t.Any]:
+109.         items = [None] * len(parts)
+110. 
+111.         for i, attribute_part in enumerate(parts):
+112.             item_i = item
+113. 
+114.             for part in attribute_part:
+115.                 item_i = environment.getitem(item_i, part)
+116. 
+117.             if postprocess is not None:
+118.                 item_i = postprocess(item_i)
+119. 
+120.             items[i] = item_i
+121. 
+122.         return items
+123. 
+124.     return attrgetter
+125. 
+126. 
+127. def _prepare_attribute_parts(
+128.     attr: str | int | None,
+129. ) -> list[str | int]:
+130.     if attr is None:
+131.         return []
+132. 
+133.     if isinstance(attr, str):
+134.         return [int(x) if x.isdigit() else x for x in attr.split(".")]
+135. 
+136.     return [attr]
+137. 
+138. 
+139. def do_forceescape(value: "str | HasHTML") -> Markup:
+140.     """Enforce HTML escaping.  This will probably double escape variables."""
+141.     if hasattr(value, "__html__"):
+142.         value = t.cast("HasHTML", value).__html__()
+143. 
+144.     return escape(str(value))
+145. 
+146. 
+147. def do_urlencode(
+148.     value: str | t.Mapping[str, t.Any] | t.Iterable[tuple[str, t.Any]],
+149. ) -> str:
+150.     """Quote data for use in a URL path or query using UTF-8.
+151. 
+152.     Basic wrapper around :func:`urllib.parse.quote` when given a
+153.     string, or :func:`urllib.parse.urlencode` for a dict or iterable.
+154. 
+155.     :param value: Data to quote. A string will be quoted directly. A
+156.         dict or iterable of ``(key, value)`` pairs will be joined as a
+157.         query string.
+158. 
+159.     When given a string, "/" is not quoted. HTTP servers treat "/" and
+160.     "%2F" equivalently in paths. If you need quoted slashes, use the
+161.     ``|replace("/", "%2F")`` filter.
+162. 
+163.     .. versionadded:: 2.7
+164.     """
+165.     if isinstance(value, str) or not isinstance(value, abc.Iterable):
+166.         return url_quote(value)
+167. 
+168.     if isinstance(value, dict):
+169.         items: t.Iterable[tuple[str, t.Any]] = value.items()
+170.     else:
+171.         items = value  # type: ignore
+172. 
+173.     return "&".join(
+174.         f"{url_quote(k, for_qs=True)}={url_quote(v, for_qs=True)}" for k, v in items
+175.     )
+176. 
+177. 
+178. @pass_eval_context
+179. def do_replace(
+180.     eval_ctx: "EvalContext", s: str, old: str, new: str, count: int | None = None
+181. ) -> str:
+182.     """Return a copy of the value with all occurrences of a substring
+183.     replaced with a new one. The first argument is the substring
+184.     that should be replaced, the second is the replacement string.
+185.     If the optional third argument ``count`` is given, only the first
+186.     ``count`` occurrences are replaced:
+187. 
+188.     .. sourcecode:: jinja
+189. 
+190.         {{ "Hello World"|replace("Hello", "Goodbye") }}
+191.             -> Goodbye World
+192. 
+193.         {{ "aaaaargh"|replace("a", "d'oh, ", 2) }}
+194.             -> d'oh, d'oh, aaargh
+195.     """
+196.     if count is None:
+197.         count = -1
+198. 
+199.     if not eval_ctx.autoescape:
+200.         return str(s).replace(str(old), str(new), count)
+201. 
+202.     if (
+203.         hasattr(old, "__html__")
+204.         or hasattr(new, "__html__")
+205.         and not hasattr(s, "__html__")
+206.     ):
+207.         s = escape(s)
+208.     else:
+209.         s = soft_str(s)
+210. 
+211.     return s.replace(soft_str(old), soft_str(new), count)
+212. 
+213. 
+214. def do_upper(s: str) -> str:
+215.     """Convert a value to uppercase."""
+216.     return soft_str(s).upper()
+217. 
+218. 
+219. def do_lower(s: str) -> str:
+220.     """Convert a value to lowercase."""
+221.     return soft_str(s).lower()
+222. 
+223. 
+224. def do_items(value: t.Mapping[K, V] | Undefined) -> t.Iterator[tuple[K, V]]:
+225.     """Return an iterator over the ``(key, value)`` items of a mapping.
+226. 
+227.     ``x|items`` is the same as ``x.items()``, except if ``x`` is
+228.     undefined an empty iterator is returned.
+229. 
+230.     This filter is useful if you expect the template to be rendered with
+231.     an implementation of Jinja in another programming language that does
+232.     not have a ``.items()`` method on its mapping type.
+233. 
+234.     .. code-block:: html+jinja
+235. 
+236.         <dl>
+237.         {% for key, value in my_dict|items %}
+238.             <dt>{{ key }}
+239.             <dd>{{ value }}
+240.         {% endfor %}
+241.         </dl>
+242. 
+243.     .. versionadded:: 3.1
+244.     """
+245.     if isinstance(value, Undefined):
+246.         return
+247. 
+248.     if not isinstance(value, abc.Mapping):
+249.         raise TypeError("Can only get item pairs from a mapping.")
+250. 
+251.     yield from value.items()
+252. 
+253. 
+254. # Check for characters that would move the parser state from key to value.
+255. # https://html.spec.whatwg.org/#attribute-name-state
+256. _attr_key_re = re.compile(r"[\s/>=]", flags=re.ASCII)
+257. 
+258. 
+259. @pass_eval_context
+260. def do_xmlattr(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/async_utils.py.**
+
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/async_utils.py (lines 1-260)
+
+<details>
+<summary>157 lines</summary>
+
+```
+1. import inspect
+2. import operator
+3. import typing as t
+4. from functools import WRAPPER_ASSIGNMENTS
+5. from functools import wraps
+6. 
+7. from .utils import _PassArg
+8. from .utils import pass_eval_context
+9. 
+10. if t.TYPE_CHECKING:
+11.     import typing_extensions as te
+12. 
+13. V = t.TypeVar("V")
+14. 
+15. 
+16. def async_variant(normal_func):  # type: ignore
+17.     def decorator(async_func):  # type: ignore
+18.         pass_arg = _PassArg.from_obj(normal_func)
+19. 
+20.         # When the sync function does not already receive a context or
+21.         # environment as its first argument, inject an eval_context so
+22.         # the wrapper can determine whether async mode is active.
+23.         need_eval_context = pass_arg not in (_PassArg.context, _PassArg.environment)
+24. 
+25.         if pass_arg is _PassArg.environment:
+26. 
+27.             def is_async(args: t.Any) -> bool:
+28.                 return t.cast(bool, args[0].is_async)
+29. 
+30.         elif pass_arg is _PassArg.context:
+31. 
+32.             def is_async(args: t.Any) -> bool:
+33.                 return t.cast(bool, args[0].environment.is_async)
+34. 
+35.         else:
+36.             # eval_context or no pass_arg – eval_context will be first arg
+37.             def is_async(args: t.Any) -> bool:
+38.                 return t.cast(bool, args[0].environment.is_async)
+39. 
+40.         # Take the doc and annotations from the sync function, but the
+41.         # name from the async function. Pallets-Sphinx-Themes
+42.         # build_function_directive expects __wrapped__ to point to the
+43.         # sync function.  Use ``updated=()`` to avoid leaking the sync
+44.         # function's ``__dict__`` entries into the wrapper; required
+45.         # attributes are set explicitly below.
+46.         async_func_attrs = ("__module__", "__name__", "__qualname__")
+47.         normal_func_attrs = tuple(set(WRAPPER_ASSIGNMENTS).difference(async_func_attrs))
+48. 
+49.         @wraps(normal_func, assigned=normal_func_attrs, updated=())
+50.         @wraps(async_func, assigned=async_func_attrs, updated=())
+51.         def wrapper(*args, **kwargs):  # type: ignore
+52.             b = is_async(args)
+53. 
+54.             if need_eval_context:
+55.                 args = args[1:]
+56. 
+57.             if b:
+58.                 return async_func(*args, **kwargs)
+59. 
+60.             return normal_func(*args, **kwargs)
+61. 
+62.         if need_eval_context:
+63.             wrapper = pass_eval_context(wrapper)
+64. 
+65.         # Explicitly propagate the pass_arg attribute.  This was
+66.         # previously handled by ``@wraps`` updating ``__dict__`` from
+67.         # the sync function, but we now use ``updated=()`` to keep the
+68.         # wrapper's dict clean.  For the ``need_eval_context`` path,
+69.         # ``pass_eval_context`` already sets the attribute.
+70.         if pass_arg is not None and not need_eval_context:
+71.             wrapper.jinja_pass_arg = pass_arg  # type: ignore[attr-defined]
+72. 
+73.         wrapper.jinja_async_variant = True  # type: ignore[attr-defined]
+74. 
+75.         # Store references to the original functions so that tooling
+76.         # (e.g. constant folding in nodes.py) can access them.
+77.         wrapper._sync_func = normal_func  # type: ignore[attr-defined]
+78.         wrapper._async_func = async_func  # type: ignore[attr-defined]
+79.         return wrapper
+80. 
+81.     return decorator
+82. 
+83. 
+84. _common_primitives = (
+85.     int, float, bool, str, list, dict, tuple, type(None),
+86.     set, frozenset, bytes, bytearray,
+87. )
+88. """Primitive types that are never awaitable. Used as a fast path in
+89. :func:`auto_await` to skip the expensive :func:`inspect.isawaitable`
+90. check.  Uses a tuple so that :func:`isinstance` can match subclasses
+91. (e.g. :class:`~markupsafe.Markup` which is a ``str`` subclass)."""
+92. 
+93. _sync_iterable_types = {list, tuple, dict, set, frozenset, str, bytes, range}
+94. """Common built-in iterable types that never implement ``__aiter__``.
+95. Used as a fast path in :func:`auto_aiter` to avoid a ``hasattr`` call."""
+96. 
+97. 
+98. async def auto_await(value: t.Union[t.Awaitable["V"], "V"]) -> "V":
+99.     # Avoid a costly call to isawaitable – isinstance with a tuple
+100.     # also matches subclasses such as Markup (a str subclass).
+101.     if isinstance(value, _common_primitives):
+102.         return t.cast("V", value)
+103. 
+104.     if inspect.isawaitable(value):
+105.         return await t.cast("t.Awaitable[V]", value)
+106. 
+107.     return value
+108. 
+109. 
+110. class _IteratorToAsyncIterator(t.Generic[V]):
+111.     def __init__(self, iterator: "t.Iterator[V]"):
+112.         self._iterator = iterator
+113. 
+114.     def __aiter__(self) -> "te.Self":
+115.         return self
+116. 
+117.     def __length_hint__(self) -> int:
+118.         """Return an estimated length using the underlying iterator's
+119.         ``__length_hint__`` or ``__len__``.
+120. 
+121.         This allows :class:`AsyncLoopContext` to cheaply estimate the
+122.         remaining iteration count without eagerly consuming the
+123.         iterator.  Returns :data:`NotImplemented` when the underlying
+124.         iterator does not support length estimation.
+125.         """
+126.         it = self._iterator
+127.         if hasattr(it, "__length_hint__"):
+128.             return it.__length_hint__()
+129.         if hasattr(it, "__len__"):
+130.             return len(it)  # type: ignore[arg-type]
+131.         return NotImplemented  # type: ignore[return-value]
+132. 
+133.     async def __anext__(self) -> V:
+134.         try:
+135.             return next(self._iterator)
+136.         except StopIteration as e:
+137.             raise StopAsyncIteration(e.value) from e
+138. 
+139. 
+140. def auto_aiter(
+141.     iterable: "t.AsyncIterable[V] | t.Iterable[V]",
+142. ) -> "t.AsyncIterator[V]":
+143.     # Fast path: common built-in types never have __aiter__.
+144.     if type(iterable) in _sync_iterable_types:
+145.         return _IteratorToAsyncIterator(iter(iterable))
+146. 
+147.     if hasattr(iterable, "__aiter__"):
+148.         return iterable.__aiter__()
+149. 
+150.     return _IteratorToAsyncIterator(iter(iterable))
+151. 
+152. 
+153. async def auto_to_list(
+154.     value: "t.AsyncIterable[V] | t.Iterable[V]",
+155. ) -> list["V"]:
+156.     return [x async for x in auto_aiter(value)]
+157.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/utils.py.**
+
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/utils.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. import enum
+2. import json
+3. import os
+4. import re
+5. import typing as t
+6. from collections import abc
+7. from collections import deque
+8. from random import choice
+9. from random import randrange
+10. from threading import Lock
+11. from types import CodeType
+12. from urllib.parse import quote_from_bytes
+13. 
+14. import markupsafe
+15. 
+16. if t.TYPE_CHECKING:
+17.     import typing_extensions as te
+18. 
+19. F = t.TypeVar("F", bound=t.Callable[..., t.Any])
+20. 
+21. 
+22. class _MissingType:
+23.     def __repr__(self) -> str:
+24.         return "missing"
+25. 
+26.     def __reduce__(self) -> str:
+27.         return "missing"
+28. 
+29. 
+30. missing: t.Any = _MissingType()
+31. """Special singleton representing missing values for the runtime."""
+32. 
+33. internal_code: t.MutableSet[CodeType] = set()
+34. 
+35. concat = "".join
+36. 
+37. 
+38. def pass_context(f: F) -> F:
+39.     """Pass the :class:`~jinja2.runtime.Context` as the first argument
+40.     to the decorated function when called while rendering a template.
+41. 
+42.     Can be used on functions, filters, and tests.
+43. 
+44.     If only ``Context.eval_context`` is needed, use
+45.     :func:`pass_eval_context`. If only ``Context.environment`` is
+46.     needed, use :func:`pass_environment`.
+47. 
+48.     .. versionadded:: 3.0.0
+49.         Replaces ``contextfunction`` and ``contextfilter``.
+50.     """
+51.     f.jinja_pass_arg = _PassArg.context  # type: ignore
+52.     return f
+53. 
+54. 
+55. def pass_eval_context(f: F) -> F:
+56.     """Pass the :class:`~jinja2.nodes.EvalContext` as the first argument
+57.     to the decorated function when called while rendering a template.
+58.     See :ref:`eval-context`.
+59. 
+60.     Can be used on functions, filters, and tests.
+61. 
+62.     If only ``EvalContext.environment`` is needed, use
+63.     :func:`pass_environment`.
+64. 
+65.     .. versionadded:: 3.0.0
+66.         Replaces ``evalcontextfunction`` and ``evalcontextfilter``.
+67.     """
+68.     f.jinja_pass_arg = _PassArg.eval_context  # type: ignore
+69.     return f
+70. 
+71. 
+72. def pass_environment(f: F) -> F:
+73.     """Pass the :class:`~jinja2.Environment` as the first argument to
+74.     the decorated function when called while rendering a template.
+75. 
+76.     Can be used on functions, filters, and tests.
+77. 
+78.     .. versionadded:: 3.0.0
+79.         Replaces ``environmentfunction`` and ``environmentfilter``.
+80.     """
+81.     f.jinja_pass_arg = _PassArg.environment  # type: ignore
+82.     return f
+83. 
+84. 
+85. class _PassArg(enum.Enum):
+86.     context = enum.auto()
+87.     eval_context = enum.auto()
+88.     environment = enum.auto()
+89. 
+90.     @classmethod
+91.     def from_obj(cls, obj: F) -> t.Optional["_PassArg"]:
+92.         if hasattr(obj, "jinja_pass_arg"):
+93.             return obj.jinja_pass_arg  # type: ignore
+94. 
+95.         return None
+96. 
+97. 
+98. def internalcode(f: F) -> F:
+99.     """Marks the function as internally used"""
+100.     internal_code.add(f.__code__)
+101.     return f
+102. 
+103. 
+104. def is_undefined(obj: t.Any) -> bool:
+105.     """Check if the object passed is undefined.  This does nothing more than
+106.     performing an instance check against :class:`Undefined` but looks nicer.
+107.     This can be used for custom filters or tests that want to react to
+108.     undefined variables.  For example a custom default filter can look like
+109.     this::
+110. 
+111.         def default(var, default=''):
+112.             if is_undefined(var):
+113.                 return default
+114.             return var
+115.     """
+116.     from .runtime import Undefined
+117. 
+118.     return isinstance(obj, Undefined)
+119. 
+120. 
+121. def consume(iterable: t.Iterable[t.Any]) -> None:
+122.     """Consumes an iterable without doing anything with it."""
+123.     for _ in iterable:
+124.         pass
+125. 
+126. 
+127. def clear_caches() -> None:
+128.     """Jinja keeps internal caches for environments and lexers.  These are
+129.     used so that Jinja doesn't have to recreate environments and lexers all
+130.     the time.  Normally you don't have to care about that but if you are
+131.     measuring memory consumption you may want to clean the caches.
+132.     """
+133.     from .environment import get_spontaneous_environment
+134.     from .lexer import _lexer_cache
+135. 
+136.     get_spontaneous_environment.cache_clear()
+137.     _lexer_cache.clear()
+138. 
+139. 
+140. def import_string(import_name: str, silent: bool = False) -> t.Any:
+141.     """Imports an object based on a string.  This is useful if you want to
+142.     use import paths as endpoints or something similar.  An import path can
+143.     be specified either in dotted notation (``xml.sax.saxutils.escape``)
+144.     or with a colon as object delimiter (``xml.sax.saxutils:escape``).
+145. 
+146.     If the `silent` is True the return value will be `None` if the import
+147.     fails.
+148. 
+149.     :return: imported object
+150.     """
+151.     try:
+152.         if ":" in import_name:
+153.             module, obj = import_name.split(":", 1)
+154.         elif "." in import_name:
+155.             module, _, obj = import_name.rpartition(".")
+156.         else:
+157.             return __import__(import_name)
+158.         return getattr(__import__(module, None, None, [obj]), obj)
+159.     except (ImportError, AttributeError):
+160.         if not silent:
+161.             raise
+162. 
+163. 
+164. def open_if_exists(filename: str, mode: str = "rb") -> t.IO[t.Any] | None:
+165.     """Returns a file descriptor for the filename if that file exists,
+166.     otherwise ``None``.
+167.     """
+168.     if not os.path.isfile(filename):
+169.         return None
+170. 
+171.     return open(filename, mode)
+172. 
+173. 
+174. def object_type_repr(obj: t.Any) -> str:
+175.     """Returns the name of the object's type.  For some recognized
+176.     singletons the name of the object is returned instead. (For
+177.     example for `None` and `Ellipsis`).
+178.     """
+179.     if obj is None:
+180.         return "None"
+181.     elif obj is Ellipsis:
+182.         return "Ellipsis"
+183. 
+184.     cls = type(obj)
+185. 
+186.     if cls.__module__ == "builtins":
+187.         return f"{cls.__name__} object"
+188. 
+189.     return f"{cls.__module__}.{cls.__name__} object"
+190. 
+191. 
+192. def pformat(obj: t.Any) -> str:
+193.     """Format an object using :func:`pprint.pformat`."""
+194.     from pprint import pformat
+195. 
+196.     return pformat(obj)
+197. 
+198. 
+199. _http_re = re.compile(
+200.     r"""
+201.     ^
+202.     (
+203.         (https?://|www\.)  # scheme or www
+204.         (([\w%-]+\.)+)?  # subdomain
+205.         (
+206.             [a-z]{2,63}  # basic tld
+207.         |
+208.             xn--[\w%]{2,59}  # idna tld
+209.         )
+210.     |
+211.         ([\w%-]{2,63}\.)+  # basic domain
+212.         (com|net|int|edu|gov|org|info|mil)  # basic tld
+213.     |
+214.         (https?://)  # scheme
+215.         (
+216.             (([\d]{1,3})(\.[\d]{1,3}){3})  # IPv4
+217.         |
+218.             (\[([\da-f]{0,4}:){2}([\da-f]{0,4}:?){1,6}])  # IPv6
+219.         )
+220.     )
+221.     (?::[\d]{1,5})?  # port
+222.     (?:[/?#]\S*)?  # path, query, and fragment
+223.     $
+224.     """,
+225.     re.IGNORECASE | re.VERBOSE,
+226. )
+227. _email_re = re.compile(r"^\S+@\w[\w.-]*\.\w+$")
+228. 
+229. 
+230. def urlize(
+231.     text: str,
+232.     trim_url_limit: int | None = None,
+233.     rel: str | None = None,
+234.     target: str | None = None,
+235.     extra_schemes: t.Iterable[str] | None = None,
+236. ) -> str:
+237.     """Convert URLs in text into clickable links.
+238. 
+239.     This may not recognize links in some situations. Usually, a more
+240.     comprehensive formatter, such as a Markdown library, is a better
+241.     choice.
+242. 
+243.     Works on ``http://``, ``https://``, ``www.``, ``mailto:``, and email
+244.     addresses. Links with trailing punctuation (periods, commas, closing
+245.     parentheses) and leading punctuation (opening parentheses) are
+246.     recognized excluding the punctuation. Email addresses that include
+247.     header fields are not recognized (for example,
+248.     ``mailto:address@example.com?cc=copy@example.com``).
+249. 
+250.     :param text: Original text containing URLs to link.
+251.     :param trim_url_limit: Shorten displayed URL values to this length.
+252.     :param target: Add the ``target`` attribute to links.
+253.     :param rel: Add the ``rel`` attribute to links.
+254.     :param extra_schemes: Recognize URLs that start with these schemes
+255.         in addition to the default behavior.
+256. 
+257.     .. versionchanged:: 3.0
+258.         The ``extra_schemes`` parameter was added.
+259. 
+260.     .. versionchanged:: 3.0
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### 💬 Copilot
+
+The regression is looking narrower now: the new `async_variant` wrapper injects `eval_context`, but for plain filters like `join` it appears to remove the wrong argument before dispatching to the sync implementation. I’m reading the exact call sites around `join` and the constant-folding metadata to patch this without touching unrelated behavior.
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py.**
+
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py (lines 560-670)
+
+<details>
+<summary>111 lines</summary>
+
+```
+560.     to use default with variables that evaluate to false you have to
+561.     set the second parameter to `true`:
+562. 
+563.     .. sourcecode:: jinja
+564. 
+565.         {{ ''|default('the string was empty', true) }}
+566. 
+567.     .. versionchanged:: 2.11
+568.        It's now possible to configure the :class:`~jinja2.Environment` with
+569.        :class:`~jinja2.ChainableUndefined` to make the `default` filter work
+570.        on nested elements and attributes that may contain undefined values
+571.        in the chain without getting an :exc:`~jinja2.UndefinedError`.
+572.     """
+573.     if isinstance(value, Undefined) or (boolean and not value):
+574.         return default_value
+575. 
+576.     return value
+577. 
+578. 
+579. @pass_eval_context
+580. def sync_do_join(
+581.     eval_ctx: "EvalContext",
+582.     value: t.Iterable[t.Any],
+583.     d: str = "",
+584.     attribute: str | int | None = None,
+585. ) -> str:
+586.     """Return a string which is the concatenation of the strings in the
+587.     sequence. The separator between elements is an empty string per
+588.     default, you can define it with the optional parameter:
+589. 
+590.     .. sourcecode:: jinja
+591. 
+592.         {{ [1, 2, 3]|join('|') }}
+593.             -> 1|2|3
+594. 
+595.         {{ [1, 2, 3]|join }}
+596.             -> 123
+597. 
+598.     It is also possible to join certain attributes of an object:
+599. 
+600.     .. sourcecode:: jinja
+601. 
+602.         {{ users|join(', ', attribute='username') }}
+603. 
+604.     .. versionadded:: 2.6
+605.        The `attribute` parameter was added.
+606.     """
+607.     if attribute is not None:
+608.         value = map(make_attrgetter(eval_ctx.environment, attribute), value)
+609. 
+610.     # no automatic escaping?  joining is a lot easier then
+611.     if not eval_ctx.autoescape:
+612.         return str(d).join(map(str, value))
+613. 
+614.     # if the delimiter doesn't have an html representation we check
+615.     # if any of the items has.  If yes we do a coercion to Markup
+616.     if not hasattr(d, "__html__"):
+617.         value = list(value)
+618.         do_escape = False
+619. 
+620.         for idx, item in enumerate(value):
+621.             if hasattr(item, "__html__"):
+622.                 do_escape = True
+623.             else:
+624.                 value[idx] = str(item)
+625. 
+626.         if do_escape:
+627.             d = escape(d)
+628.         else:
+629.             d = str(d)
+630. 
+631.         return d.join(value)
+632. 
+633.     # no html involved, to normal joining
+634.     return soft_str(d).join(map(soft_str, value))
+635. 
+636. 
+637. @async_variant(sync_do_join)  # type: ignore
+638. async def do_join(
+639.     eval_ctx: "EvalContext",
+640.     value: t.AsyncIterable[t.Any] | t.Iterable[t.Any],
+641.     d: str = "",
+642.     attribute: str | int | None = None,
+643. ) -> str:
+644.     return sync_do_join(eval_ctx, await auto_to_list(value), d, attribute)
+645. 
+646. 
+647. def do_center(value: str, width: int = 80) -> str:
+648.     """Centers the value in a field of a given width."""
+649.     return soft_str(value).center(width)
+650. 
+651. 
+652. @pass_environment
+653. def sync_do_first(environment: "Environment", seq: "t.Iterable[V]") -> "V | Undefined":
+654.     """Return the first item of a sequence."""
+655.     try:
+656.         return next(iter(seq))
+657.     except StopIteration:
+658.         return environment.undefined("No first item, sequence was empty.")
+659. 
+660. 
+661. @async_variant(sync_do_first)  # type: ignore
+662. async def do_first(
+663.     environment: "Environment", seq: "t.AsyncIterable[V] | t.Iterable[V]"
+664. ) -> "V | Undefined":
+665.     try:
+666.         return await auto_aiter(seq).__anext__()
+667.     except StopAsyncIteration:
+668.         return environment.undefined("No first item, sequence was empty.")
+669. 
+670.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/nodes.py.**
+
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/nodes.py (lines 740-790)
+
+<details>
+<summary>51 lines</summary>
+
+```
+740.     kwargs: list[Pair]
+741.     dyn_args: Expr | None
+742.     dyn_kwargs: Expr | None
+743.     abstract = True
+744.     _is_filter = True
+745. 
+746.     def as_const(self, eval_ctx: EvalContext | None = None) -> t.Any:
+747.         eval_ctx = get_eval_context(self, eval_ctx)
+748. 
+749.         if eval_ctx.volatile:
+750.             raise Impossible()
+751. 
+752.         if self._is_filter:
+753.             env_map = eval_ctx.environment.filters
+754.         else:
+755.             env_map = eval_ctx.environment.tests
+756. 
+757.         func = env_map.get(self.name)
+758.         pass_arg = _PassArg.from_obj(func)  # type: ignore
+759. 
+760.         if func is None or pass_arg is _PassArg.context:
+761.             raise Impossible()
+762. 
+763.         if eval_ctx.environment.is_async and (
+764.             getattr(func, "jinja_async_variant", False) is True
+765.             or inspect.iscoroutinefunction(func)
+766.         ):
+767.             # If the function carries a reference to its sync
+768.             # implementation (set by :func:`async_variant`), use that
+769.             # for constant folding instead of giving up entirely.
+770.             sync_func = getattr(func, "_sync_func", None)
+771. 
+772.             if sync_func is None:
+773.                 raise Impossible()
+774. 
+775.             func = sync_func
+776.             pass_arg = _PassArg.from_obj(func)  # type: ignore
+777. 
+778.             if pass_arg is _PassArg.context:
+779.                 raise Impossible()
+780. 
+781.         args, kwargs = args_as_const(self, eval_ctx)
+782.         args.insert(0, self.node.as_const(eval_ctx))
+783. 
+784.         if pass_arg is _PassArg.eval_context:
+785.             args.insert(0, eval_ctx)
+786.         elif pass_arg is _PassArg.environment:
+787.             args.insert(0, eval_ctx.environment)
+788. 
+789.         try:
+790.             return func(*args, **kwargs)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/runtime.py.**
+
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/runtime.py (lines 250-320)
+
+<details>
+<summary>71 lines</summary>
+
+```
+250.         """Get a new dict with the exported variables."""
+251.         return {k: self.vars[k] for k in self.exported_vars}
+252. 
+253.     def get_all(self) -> dict[str, t.Any]:
+254.         """Return the complete context as dict including the exported
+255.         variables.  For optimizations reasons this might not return an
+256.         actual copy so be careful with using it.
+257.         """
+258.         if not self.vars:
+259.             return self.parent
+260.         if not self.parent:
+261.             return self.vars
+262.         return dict(self.parent, **self.vars)
+263. 
+264.     @internalcode
+265.     def call(
+266.         __self,  # noqa: B902
+267.         __obj: t.Callable[..., t.Any],
+268.         *args: t.Any,
+269.         **kwargs: t.Any,
+270.     ) -> t.Union[t.Any, "Undefined"]:
+271.         """Call the callable with the arguments and keyword arguments
+272.         provided but inject the active context or environment as first
+273.         argument if the callable has :func:`pass_context` or
+274.         :func:`pass_environment`.
+275.         """
+276.         if __debug__:
+277.             __traceback_hide__ = True  # noqa
+278. 
+279.         # Allow callable classes to take a context
+280.         if (
+281.             hasattr(__obj, "__call__")  # noqa: B004
+282.             and _PassArg.from_obj(__obj.__call__) is not None
+283.         ):
+284.             __obj = __obj.__call__
+285. 
+286.         pass_arg = _PassArg.from_obj(__obj)
+287. 
+288.         if pass_arg is _PassArg.context:
+289.             # the active context should have access to variables set in
+290.             # loops and blocks without mutating the context itself
+291.             if kwargs.get("_loop_vars"):
+292.                 __self = __self.derived(kwargs["_loop_vars"])
+293.             if kwargs.get("_block_vars"):
+294.                 __self = __self.derived(kwargs["_block_vars"])
+295.             args = (__self,) + args
+296.         elif pass_arg is _PassArg.eval_context:
+297.             args = (__self.eval_ctx,) + args
+298.         elif pass_arg is _PassArg.environment:
+299.             args = (__self.environment,) + args
+300. 
+301.         kwargs.pop("_block_vars", None)
+302.         kwargs.pop("_loop_vars", None)
+303. 
+304.         try:
+305.             return __obj(*args, **kwargs)
+306.         except StopIteration:
+307.             return __self.environment.undefined(
+308.                 "value was undefined because a callable raised a"
+309.                 " StopIteration exception"
+310.             )
+311. 
+312.     def derived(self, locals: dict[str, t.Any] | None = None) -> "Context":
+313.         """Internal helper function to create a derived context.  This is
+314.         used in situations where the system needs a new context in the same
+315.         template that is independent.
+316.         """
+317.         context = new_context(
+318.             self.environment, self.name, {}, self.get_all(), True, None, locals
+319.         )
+320.         context.eval_ctx = self.eval_ctx
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `bash`
+
+**Run failing join test in container**
+
+$ docker run --rm -v "$(pwd):/repo" -w /repo "$DEPS_IMAGE" python3 -m pytest tests/test_filters.py::TestFilter::test_join -xvs
+
+```
+docker: invalid reference format
+
+Run 'docker run --help' for more information
+<exited with exit code 125>
+```
+
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### 💬 Copilot
+
+I found the bug: the wrapper treats `@pass_eval_context` the same as “no special first arg”, then blindly drops the first positional argument before calling both sync and async implementations. For `join`, that turns `(eval_ctx, value, d)` into `(value, d)`, so the list lands in the `eval_ctx` slot and you get `list.autoescape`.
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "@async_variant\\([^)]+\\)",
+  "path": "/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 100
+}
+```
+
+</details>
+
+<details>
+<summary>12 lines</summary>
+
+```
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:474:@async_variant(sync_do_unique)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:637:@async_variant(sync_do_join)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:661:@async_variant(sync_do_first)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:1098:@async_variant(sync_do_slice)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:1281:@async_variant(sync_do_groupby)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:1335:@async_variant(sync_do_sum)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:1364:@async_variant(sync_do_list)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:1520:@async_variant(sync_do_map)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:1565:@async_variant(sync_do_select)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:1601:@async_variant(sync_do_reject)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:1641:@async_variant(sync_do_selectattr)  # type: ignore
+/tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/filters.py:1679:@async_variant(sync_do_rejectattr)  # type: ignore
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `bash`
+
+**Check docker image env and running containers**
+
+$ printf 'DEPS_IMAGE=%s\n' "$DEPS_IMAGE" && docker ps --format '{{.Names}}' | sed -n '1,20p'
+
+<details>
+<summary>6 lines</summary>
+
+```
+DEPS_IMAGE=
+bugbash-3017faaf
+bugbash-fba4feb3
+bugbash-bb0601d6
+bugbash-2b96c704
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### 💬 Copilot
+
+I’ve got the fix scoped to `async_variant`: only wrappers for functions with **no** special first argument should inject-and-strip `eval_context`. Wrappers for functions already marked `@pass_eval_context` need that argument preserved.
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/async_utils.py\n@@\n-        # When the sync function does not already receive a context or\n-        # environment as its first argument, inject an eval_context so\n-        # the wrapper can determine whether async mode is active.\n-        need_eval_context = pass_arg not in (_PassArg.context, _PassArg.environment)\n+        # When the sync function does not already receive a first\n+        # argument that can be used to determine whether async mode is\n+        # active, inject an eval_context for the wrapper to inspect.\n+        need_eval_context = pass_arg is None\n@@\n-            # eval_context or no pass_arg – eval_context will be first arg\n+            # eval_context or an injected eval_context will be first arg.\n             def is_async(args: t.Any) -> bool:\n                 return t.cast(bool, args[0].environment.is_async)\n@@\n-         # attributes are set explicitly below.\n+        # attributes are set explicitly below.\n@@\n-        # Explicitly propagate the pass_arg attribute.  This was\n+        # Explicitly propagate the pass_arg attribute.  This was\n         # previously handled by ``@wraps`` updating ``__dict__`` from\n         # the sync function, but we now use ``updated=()`` to keep the\n-        # wrapper's dict clean.  For the ``need_eval_context`` path,\n+        # wrapper's dict clean.  For the ``need_eval_context`` path,\n         # ``pass_eval_context`` already sets the attribute.\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo/src/jinja2/async_utils.py
+```
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### 💬 Copilot
+
+The patch is in. I’m running the relevant filter suite in the provided container now, since this wrapper affects both `join` and the other async-backed filters listed in the issue instructions.
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### ✅ `bash`
+
+**Run required pytest selection in container**
+
+$ docker exec bugbash-3017faaf bash -lc 'cd /repo && python3 -m pytest tests/test_async_filters.py::test_attribute_map[<lambda>0] tests/test_async_filters.py::test_attribute_map[<lambda>1] tests/test_async_filters.py::test_bool_reject[<lambda>0] tests/test_async_filters.py::test_bool_reject[<lambda>1] tests/test_async_filters.py::test_bool_select[<lambda>0] tests/test_async_filters.py::test_bool_select[<lambda>1] tests/test_async_filters.py::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_async_filters.py::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_async_filters.py::test_join_attribute[<lambda>0] tests/test_async_filters.py::test_join_attribute[<lambda>1] tests/test_async_filters.py::test_join_env_int[<lambda>0] tests/test_async_filters.py::test_join_env_int[<lambda>1] tests/test_async_filters.py::test_simple_reject[<lambda>0] tests/test_async_filters.py::test_simple_reject[<lambda>1] tests/test_async_filters.py::test_simple_select[<lambda>0] tests/test_async_filters.py::test_simple_select[<lambda>1] tests/test_async_filters.py::test_simple_select_attr[<lambda>0] tests/test_async_filters.py::test_simple_select_attr[<lambda>1] tests/test_core_tags.py::TestMacros::test_varargs tests/test_ext.py::TestExtensions::test_do tests/test_filters.py::TestFilter::test_attribute_map tests/test_filters.py::TestFilter::test_bool_reject tests/test_filters.py::TestFilter::test_bool_select tests/test_filters.py::TestFilter::test_func_reject_attr tests/test_filters.py::TestFilter::test_func_select_attr tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3\na: 1\nb: 2\n] tests/test_filters.py::TestFilter::test_groupby_default tests/test_filters.py::TestFilter::test_join tests/test_filters.py::TestFilter::test_join_attribute tests/test_filters.py::TestFilter::test_map_default tests/test_filters.py::TestFilter::test_reverse tests/test_filters.py::TestFilter::test_simple_reject tests/test_filters.py::TestFilter::test_simple_reject_attr tests/test_filters.py::TestFilter::test_simple_select tests/test_filters.py::TestFilter::test_simple_select_attr tests/test_filters.py::TestFilter::test_sort4 tests/test_filters.py::TestFilter::test_sort5 tests/test_filters.py::TestFilter::test_sort6 tests/test_filters.py::TestFilter::test_sort7 tests/test_filters.py::TestFilter::test_sort8 tests/test_filters.py::TestFilter::test_unique_attribute -xvs'
+
+```
+bash: line 1: lambda: No such file or directory
+<exited with exit code 1>
+```
+
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### 💬 Copilot
+
+The first test invocation tripped over shell parsing of the parametrized test names. I’m rerunning with `docker exec -w /repo ...` and each test node quoted individually so pytest gets the exact IDs unchanged.
+
+---
+
+<sub>⏱️ 1m 29s</sub>
+
+### ✅ `bash`
+
+**Run required pytest selection in container**
+
+$ docker exec -w /repo bugbash-3017faaf python3 -m pytest 'tests/test_async_filters.py::test_attribute_map[<lambda>0]' 'tests/test_async_filters.py::test_attribute_map[<lambda>1]' 'tests/test_async_filters.py::test_bool_reject[<lambda>0]' 'tests/test_async_filters.py::test_bool_reject[<lambda>1]' 'tests/test_async_filters.py::test_bool_select[<lambda>0]' 'tests/test_async_filters.py::test_bool_select[<lambda>1]' 'tests/test_async_filters.py::test_groupby_case[False-a: 1, 3
+b: 2
+]' 'tests/test_async_filters.py::test_groupby_case[True-A: 3
+a: 1
+b: 2
+]' 'tests/test_async_filters.py::test_join_attribute[<lambda>0]' 'tests/test_async_filters.py::test_join_attribute[<lambda>1]' 'tests/test_async_filters.py::test_join_env_int[<lambda>0]' 'tests/test_async_filters.py::test_join_env_int[<lambda>1]' 'tests/test_async_filters.py::test_simple_reject[<lambda>0]' 'tests/test_async_filters.py::test_simple_reject[<lambda>1]' 'tests/test_async_filters.py::test_simple_select[<lambda>0]' 'tests/test_async_filters.py::test_simple_select[<lambda>1]' 'tests/test_async_filters.py::test_simple_select_attr[<lambda>0]' 'tests/test_async_filters.py::test_simple_select_attr[<lambda>1]' 'tests/test_core_tags.py::TestMacros::test_varargs' 'tests/test_ext.py::TestExtensions::test_do' 'tests/test_filters.py::TestFilter::test_attribute_map' 'tests/test_filters.py::TestFilter::test_bool_reject' 'tests/test_filters.py::TestFilter::test_bool_select' 'tests/test_filters.py::TestFilter::test_func_reject_attr' 'tests/test_filters.py::TestFilter::test_func_select_attr' 'tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3
+b: 2
+]' 'tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3
+a: 1
+b: 2
+]' 'tests/test_filters.py::TestFilter::test_groupby_default' 'tests/test_filters.py::TestFilter::test_join' 'tests/test_filters.py::TestFilter::test_join_attribute' 'tests/test_filters.py::TestFilter::test_map_default' 'tests/test_filters.py::TestFilter::test_reverse' 'tests/test_filters.py::TestFilter::test_simple_reject' 'tests/test_filters.py::TestFilter::test_simple_reject_attr' 'tests/test_filters.py::TestFilter::test_simple_select' 'tests/test_filters.py::TestFilter::test_simple_select_attr' 'tests/test_filters.py::TestFilter::test_sort4' 'tests/test_filters.py::TestFilter::test_sort5' 'tests/test_filters.py::TestFilter::test_sort6' 'tests/test_filters.py::TestFilter::test_sort7' 'tests/test_filters.py::TestFilter::test_sort8' 'tests/test_filters.py::TestFilter::test_unique_attribute' -xvs
+
+<details>
+<summary>27 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 38 items
+
+============================ no tests ran in 0.27s =============================
+ERROR: not found: /repo/tests/test_async_filters.py::test_groupby_case[False-a: 1, 3
+b: 2
+]
+(no match in any of [<Module test_async_filters.py>])
+
+ERROR: not found: /repo/tests/test_async_filters.py::test_groupby_case[True-A: 3
+a: 1
+b: 2
+]
+(no match in any of [<Module test_async_filters.py>])
+
+ERROR: not found: /repo/tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3
+b: 2
+]
+(no match in any of [<Class TestFilter>])
+
+ERROR: not found: /repo/tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3
+a: 1
+b: 2
+]
+(no match in any of [<Class TestFilter>])
+<exited with exit code 4>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 41s</sub>
+
+### 💬 Copilot
+
+The only remaining problem is pytest node-id escaping for the parametrized `groupby_case` names, not the code. I’m switching to the enclosing files plus the two explicit targeted tests so the same coverage runs cleanly inside the container.
+
+---
+
+<sub>⏱️ 1m 42s</sub>
+
+### ✅ `bash`
+
+**Run broader pytest validation in container**
+
+$ docker exec -w /repo bugbash-3017faaf python3 -m pytest tests/test_async_filters.py tests/test_core_tags.py::TestMacros::test_varargs tests/test_ext.py::TestExtensions::test_do tests/test_filters.py -xvs
+
+<details>
+<summary>192 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 183 items
+
+tests/test_async_filters.py::test_first[asyncio-<lambda>0] PASSED
+tests/test_async_filters.py::test_first[asyncio-<lambda>1] PASSED
+tests/test_async_filters.py::test_first[trio-<lambda>0] PASSED
+tests/test_async_filters.py::test_first[trio-<lambda>1] PASSED
+tests/test_async_filters.py::test_groupby[<lambda>0] PASSED
+tests/test_async_filters.py::test_groupby[<lambda>1] PASSED
+tests/test_async_filters.py::test_groupby_case[False-a: 1, 3\nb: 2\n] PASSED
+tests/test_async_filters.py::test_groupby_case[True-A: 3\na: 1\nb: 2\n] PASSED
+tests/test_async_filters.py::test_groupby_tuple_index[<lambda>0] PASSED
+tests/test_async_filters.py::test_groupby_tuple_index[<lambda>1] PASSED
+tests/test_async_filters.py::test_groupby_multidot[<lambda>0] PASSED
+tests/test_async_filters.py::test_groupby_multidot[<lambda>1] PASSED
+tests/test_async_filters.py::test_join_env_int[<lambda>0] PASSED
+tests/test_async_filters.py::test_join_env_int[<lambda>1] PASSED
+tests/test_async_filters.py::test_join_string_list[<lambda>0] PASSED
+tests/test_async_filters.py::test_join_string_list[<lambda>1] PASSED
+tests/test_async_filters.py::test_join_attribute[<lambda>0] PASSED
+tests/test_async_filters.py::test_join_attribute[<lambda>1] PASSED
+tests/test_async_filters.py::test_simple_reject[<lambda>0] PASSED
+tests/test_async_filters.py::test_simple_reject[<lambda>1] PASSED
+tests/test_async_filters.py::test_bool_reject[<lambda>0] PASSED
+tests/test_async_filters.py::test_bool_reject[<lambda>1] PASSED
+tests/test_async_filters.py::test_simple_select[<lambda>0] PASSED
+tests/test_async_filters.py::test_simple_select[<lambda>1] PASSED
+tests/test_async_filters.py::test_bool_select[<lambda>0] PASSED
+tests/test_async_filters.py::test_bool_select[<lambda>1] PASSED
+tests/test_async_filters.py::test_simple_select_attr[<lambda>0] PASSED
+tests/test_async_filters.py::test_simple_select_attr[<lambda>1] PASSED
+tests/test_async_filters.py::test_simple_map[<lambda>0] PASSED
+tests/test_async_filters.py::test_simple_map[<lambda>1] PASSED
+tests/test_async_filters.py::test_map_sum PASSED
+tests/test_async_filters.py::test_attribute_map[<lambda>0] PASSED
+tests/test_async_filters.py::test_attribute_map[<lambda>1] PASSED
+tests/test_async_filters.py::test_empty_map PASSED
+tests/test_async_filters.py::test_sum[<lambda>0] PASSED
+tests/test_async_filters.py::test_sum[<lambda>1] PASSED
+tests/test_async_filters.py::test_sum_attributes[<lambda>0] PASSED
+tests/test_async_filters.py::test_sum_attributes[<lambda>1] PASSED
+tests/test_async_filters.py::test_sum_attributes_nested PASSED
+tests/test_async_filters.py::test_sum_attributes_tuple PASSED
+tests/test_async_filters.py::test_slice[<lambda>0] PASSED
+tests/test_async_filters.py::test_slice[<lambda>1] PASSED
+tests/test_async_filters.py::test_unique_with_async_gen PASSED
+tests/test_async_filters.py::test_custom_async_filter[asyncio] PASSED
+tests/test_async_filters.py::test_custom_async_filter[trio] PASSED
+tests/test_async_filters.py::test_custom_async_iteratable_filter[asyncio-<lambda>0] PASSED
+tests/test_async_filters.py::test_custom_async_iteratable_filter[asyncio-<lambda>1] PASSED
+tests/test_async_filters.py::test_custom_async_iteratable_filter[trio-<lambda>0] PASSED
+tests/test_async_filters.py::test_custom_async_iteratable_filter[trio-<lambda>1] PASSED
+tests/test_core_tags.py::TestMacros::test_varargs PASSED
+tests/test_ext.py::TestExtensions::test_do PASSED
+tests/test_filters.py::TestFilter::test_filter_calling PASSED
+tests/test_filters.py::TestFilter::test_capitalize PASSED
+tests/test_filters.py::TestFilter::test_center PASSED
+tests/test_filters.py::TestFilter::test_default PASSED
+tests/test_filters.py::TestFilter::test_dictsort[-[('aa', 0), ('AB', 3), ('b', 1), ('c', 2)]] PASSED
+tests/test_filters.py::TestFilter::test_dictsort[true-[('AB', 3), ('aa', 0), ('b', 1), ('c', 2)]] PASSED
+tests/test_filters.py::TestFilter::test_dictsort[by="value"-[('aa', 0), ('b', 1), ('c', 2), ('AB', 3)]] PASSED
+tests/test_filters.py::TestFilter::test_dictsort[reverse=true-[('c', 2), ('b', 1), ('AB', 3), ('aa', 0)]] PASSED
+tests/test_filters.py::TestFilter::test_batch PASSED
+tests/test_filters.py::TestFilter::test_slice PASSED
+tests/test_filters.py::TestFilter::test_escape PASSED
+tests/test_filters.py::TestFilter::test_trim[None-..stays..] PASSED
+tests/test_filters.py::TestFilter::test_trim[.-  ..stays] PASSED
+tests/test_filters.py::TestFilter::test_trim[ .-stays] PASSED
+tests/test_filters.py::TestFilter::test_striptags PASSED
+tests/test_filters.py::TestFilter::test_filesizeformat PASSED
+tests/test_filters.py::TestFilter::test_filesizeformat_issue59 PASSED
+tests/test_filters.py::TestFilter::test_first PASSED
+tests/test_filters.py::TestFilter::test_float[42-42.0] PASSED
+tests/test_filters.py::TestFilter::test_float[abc-0.0] PASSED
+tests/test_filters.py::TestFilter::test_float[32.32-32.32] PASSED
+tests/test_filters.py::TestFilter::test_float_default PASSED
+tests/test_filters.py::TestFilter::test_format PASSED
+tests/test_filters.py::TestFilter::test_indent PASSED
+tests/test_filters.py::TestFilter::test_indent_markup_input PASSED
+tests/test_filters.py::TestFilter::test_indent_width_string PASSED
+tests/test_filters.py::TestFilter::test_int[42-42] PASSED
+tests/test_filters.py::TestFilter::test_int[abc-0] PASSED
+tests/test_filters.py::TestFilter::test_int[32.32-32] PASSED
+tests/test_filters.py::TestFilter::test_int[12345678901234567890-12345678901234567890] PASSED
+tests/test_filters.py::TestFilter::test_int[1e10000-0] PASSED
+tests/test_filters.py::TestFilter::test_int_base[0x4d32-16-19762] PASSED
+tests/test_filters.py::TestFilter::test_int_base[011-8-9] PASSED
+tests/test_filters.py::TestFilter::test_int_base[0x33Z-16-0] PASSED
+tests/test_filters.py::TestFilter::test_int_default PASSED
+tests/test_filters.py::TestFilter::test_int_special_method PASSED
+tests/test_filters.py::TestFilter::test_join PASSED
+tests/test_filters.py::TestFilter::test_join_attribute PASSED
+tests/test_filters.py::TestFilter::test_last PASSED
+tests/test_filters.py::TestFilter::test_length PASSED
+tests/test_filters.py::TestFilter::test_lower PASSED
+tests/test_filters.py::TestFilter::test_items PASSED
+tests/test_filters.py::TestFilter::test_items_undefined PASSED
+tests/test_filters.py::TestFilter::test_pprint PASSED
+tests/test_filters.py::TestFilter::test_random PASSED
+tests/test_filters.py::TestFilter::test_reverse PASSED
+tests/test_filters.py::TestFilter::test_string PASSED
+tests/test_filters.py::TestFilter::test_title PASSED
+tests/test_filters.py::TestFilter::test_truncate PASSED
+tests/test_filters.py::TestFilter::test_truncate_very_short PASSED
+tests/test_filters.py::TestFilter::test_truncate_end_length PASSED
+tests/test_filters.py::TestFilter::test_upper PASSED
+tests/test_filters.py::TestFilter::test_urlize PASSED
+tests/test_filters.py::TestFilter::test_urlize_rel_policy PASSED
+tests/test_filters.py::TestFilter::test_urlize_target_parameter PASSED
+tests/test_filters.py::TestFilter::test_urlize_extra_schemes_parameter PASSED
+tests/test_filters.py::TestFilter::test_wordcount PASSED
+tests/test_filters.py::TestFilter::test_block PASSED
+tests/test_filters.py::TestFilter::test_chaining PASSED
+tests/test_filters.py::TestFilter::test_sum PASSED
+tests/test_filters.py::TestFilter::test_sum_attributes PASSED
+tests/test_filters.py::TestFilter::test_sum_attributes_nested PASSED
+tests/test_filters.py::TestFilter::test_sum_attributes_tuple PASSED
+tests/test_filters.py::TestFilter::test_abs PASSED
+tests/test_filters.py::TestFilter::test_round_positive PASSED
+tests/test_filters.py::TestFilter::test_round_negative PASSED
+tests/test_filters.py::TestFilter::test_xmlattr PASSED
+tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[\t] PASSED
+tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[\n] PASSED
+tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[\x0c] PASSED
+tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[ ] PASSED
+tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[/] PASSED
+tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[>] PASSED
+tests/test_filters.py::TestFilter::test_xmlattr_key_invalid[=] PASSED
+tests/test_filters.py::TestFilter::test_sort1 PASSED
+tests/test_filters.py::TestFilter::test_sort2 PASSED
+tests/test_filters.py::TestFilter::test_sort3 PASSED
+tests/test_filters.py::TestFilter::test_sort4 PASSED
+tests/test_filters.py::TestFilter::test_sort5 PASSED
+tests/test_filters.py::TestFilter::test_sort6 PASSED
+tests/test_filters.py::TestFilter::test_sort7 PASSED
+tests/test_filters.py::TestFilter::test_sort8 PASSED
+tests/test_filters.py::TestFilter::test_unique PASSED
+tests/test_filters.py::TestFilter::test_unique_case_sensitive PASSED
+tests/test_filters.py::TestFilter::test_unique_attribute PASSED
+tests/test_filters.py::TestFilter::test_min_max[{{ ["a", "B"]|min }}-a] PASSED
+tests/test_filters.py::TestFilter::test_min_max[{{ ["a", "B"]|min(case_sensitive=true) }}-B] PASSED
+tests/test_filters.py::TestFilter::test_min_max[{{ []|min }}-] PASSED
+tests/test_filters.py::TestFilter::test_min_max[{{ ["a", "B"]|max }}-B] PASSED
+tests/test_filters.py::TestFilter::test_min_max[{{ ["a", "B"]|max(case_sensitive=true) }}-a] PASSED
+tests/test_filters.py::TestFilter::test_min_max[{{ []|max }}-] PASSED
+tests/test_filters.py::TestFilter::test_min_max_attribute[min-1] PASSED
+tests/test_filters.py::TestFilter::test_min_max_attribute[max-9] PASSED
+tests/test_filters.py::TestFilter::test_groupby PASSED
+tests/test_filters.py::TestFilter::test_groupby_tuple_index PASSED
+tests/test_filters.py::TestFilter::test_groupby_multidot PASSED
+tests/test_filters.py::TestFilter::test_groupby_default PASSED
+tests/test_filters.py::TestFilter::test_groupby_case[False-a: 1, 3\nb: 2\n] PASSED
+tests/test_filters.py::TestFilter::test_groupby_case[True-A: 3\na: 1\nb: 2\n] PASSED
+tests/test_filters.py::TestFilter::test_filtertag PASSED
+tests/test_filters.py::TestFilter::test_replace PASSED
+tests/test_filters.py::TestFilter::test_forceescape PASSED
+tests/test_filters.py::TestFilter::test_safe PASSED
+tests/test_filters.py::TestFilter::test_urlencode[Hello, world!-Hello%2C%20world%21] PASSED
+tests/test_filters.py::TestFilter::test_urlencode[Hello, world\u203d-Hello%2C%20world%E2%80%BD] PASSED
+tests/test_filters.py::TestFilter::test_urlencode[value2-f=1] PASSED
+tests/test_filters.py::TestFilter::test_urlencode[value3-f=1&amp;z=2] PASSED
+tests/test_filters.py::TestFilter::test_urlencode[value4-%E2%80%BD=1] PASSED
+tests/test_filters.py::TestFilter::test_urlencode[value5-0=1] PASSED
+tests/test_filters.py::TestFilter::test_urlencode[value6-a+b%2Fc=a+b%2Fc] PASSED
+tests/test_filters.py::TestFilter::test_urlencode[a b/c-a%20b/c] PASSED
+tests/test_filters.py::TestFilter::test_simple_map PASSED
+tests/test_filters.py::TestFilter::test_map_sum PASSED
+tests/test_filters.py::TestFilter::test_attribute_map PASSED
+tests/test_filters.py::TestFilter::test_empty_map PASSED
+tests/test_filters.py::TestFilter::test_map_default PASSED
+tests/test_filters.py::TestFilter::test_simple_select PASSED
+tests/test_filters.py::TestFilter::test_bool_select PASSED
+tests/test_filters.py::TestFilter::test_simple_reject PASSED
+tests/test_filters.py::TestFilter::test_bool_reject PASSED
+tests/test_filters.py::TestFilter::test_simple_select_attr PASSED
+tests/test_filters.py::TestFilter::test_simple_reject_attr PASSED
+tests/test_filters.py::TestFilter::test_func_select_attr PASSED
+tests/test_filters.py::TestFilter::test_func_reject_attr PASSED
+tests/test_filters.py::TestFilter::test_json_dump PASSED
+tests/test_filters.py::TestFilter::test_wordwrap PASSED
+tests/test_filters.py::TestFilter::test_filter_undefined PASSED
+tests/test_filters.py::TestFilter::test_filter_undefined_in_if PASSED
+tests/test_filters.py::TestFilter::test_filter_undefined_in_elif PASSED
+tests/test_filters.py::TestFilter::test_filter_undefined_in_else PASSED
+tests/test_filters.py::TestFilter::test_filter_undefined_in_nested_if PASSED
+tests/test_filters.py::TestFilter::test_filter_undefined_in_condexpr PASSED
+
+============================= 183 passed in 0.42s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 48s</sub>
+
+### 💬 Copilot
+
+Validation is green. I’m grabbing the final diff now so I can summarize the exact patch cleanly.
+
+---
+
+<sub>⏱️ 1m 48s</sub>
+
+### ✅ `bash`
+
+**Show final code diff**
+
+$ cd /tmp/bugbash_feature-jinja-async_variant_refactor-api_contract-8d8b969c_gpt-5.4_sv82r_qx/repo && git --no-pager diff -- src/jinja2/async_utils.py
+
+<details>
+<summary>24 lines</summary>
+
+```diff
+diff --git a/src/jinja2/async_utils.py b/src/jinja2/async_utils.py
+index 62c985b..ed1f2eb 100644
+--- a/src/jinja2/async_utils.py
++++ b/src/jinja2/async_utils.py
+@@ -17,10 +17,10 @@ def async_variant(normal_func):  # type: ignore
+     def decorator(async_func):  # type: ignore
+         pass_arg = _PassArg.from_obj(normal_func)
+ 
+-        # When the sync function does not already receive a context or
+-        # environment as its first argument, inject an eval_context so
+-        # the wrapper can determine whether async mode is active.
+-        need_eval_context = pass_arg not in (_PassArg.context, _PassArg.environment)
++        # When the sync function does not already receive a first
++        # argument that can be used to determine whether async mode is
++        # active, inject an eval_context for the wrapper to inspect.
++        need_eval_context = pass_arg is None
+ 
+         if pass_arg is _PassArg.environment:
+ 
+@@ -33,7 +33,7 @@ def async_variant(normal_func):  # type: ignore
+                 return t.cast(bool, args[0].environment.is_async)
+ 
+         else:
+-            # eval_context or no pass_arg – eval_context will be first arg
++            # eval_context or an injected eval_context will be first arg.
+             def is_async(args: t.Any) -> bool:
+                 return t.cast(bool, args[0].environment.is_async)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 55s</sub>
+
+### 💬 Copilot
+
+Fixed the `join` regression by correcting `async_variant` in `src/jinja2/async_utils.py`. The wrapper was treating `@pass_eval_context` functions like plain functions with no injected first argument, then stripping the real `eval_context` before dispatch; that shifted `value` into the `eval_ctx` slot and caused the `AttributeError` on `autoescape`.
+
+The patch now injects and removes `eval_context` **only** when the wrapped sync function has **no** `jinja_pass_arg`. Existing `@pass_eval_context` filters like `join` keep their first argument intact, while plain filters still get the async-mode check they need. The container validation passed for the requested coverage set (`tests/test_async_filters.py`, `tests/test_filters.py`, plus the specified `test_varargs` and `test_do`).
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
